@@ -34,31 +34,45 @@ google-services.json
 # Android Profiling
 *.hprof
 
-Built application files
-​*.apk
-*.aab
+# Built application files
+*.apk
+*.aar
 *.ap_
+*.aab
+
+# Files for the ART/Dalvik VM
 *.dex
-​Files for the ART/Dalvik VM
-​*.class
-​generated files
-​bin/
+
+# Java class files
+*.class
+
+# Generated files
+bin/
 gen/
 out/
-proguard/
-​Gradle files
-​.gradle/
+release/
+
+# Gradle files
+.gradle/
 build/
-​Local configuration file (sdk path, etc)
-​local.properties
-​Android Studio / IntelliJ
-​*.iml
+
+# Local configuration file (sdk path, etc)
+local.properties
+
+# Android Studio / IntelliJ
+*.iml
 .idea/
-*.ipr
-*.iws
-.DS_Store
-​Keystore files
-​*.jks
+misc.xml
+deploymentTargetDropDown.xml
+render.experimental.xml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Keystore files
+*.jks
 *.keystore
-​External native build folder generated in Android Studio
-​.cxx/
+
+# OS-specific files
+.DS_Store
+Thumbs.db
