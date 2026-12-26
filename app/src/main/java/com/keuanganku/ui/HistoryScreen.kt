@@ -188,7 +188,7 @@ fun HistoryScreen(
 
 @Composable
 private fun chipColors() = FilterChipDefaults.filterChipColors(
-    selectedContainerColor = AppColors.PrimaryBlue,
+    selectedContainerColor = AppColors.Primary,
     selectedLabelColor = Color.White,
     containerColor = AppColors.SurfaceField,
     labelColor = AppColors.TextPrimary

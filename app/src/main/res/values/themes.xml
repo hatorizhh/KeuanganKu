@@ -1,3 +1,6 @@
 <resources>
-    <style name="Theme.KeuanganKu" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.KeuanganKu" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#9E2A2B</item>
+        <item name="android:windowBackground">#FFF9F5</item>
+    </style>
 </resources>

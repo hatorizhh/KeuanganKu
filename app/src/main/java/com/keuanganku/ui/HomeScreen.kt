@@ -50,28 +50,47 @@ fun HomeScreen(
             .background(AppColors.Background),
         contentPadding = PaddingValues(bottom = 24.dp)
     ) {
-        // Blue flat header (DESIGN.md: Primary Blue #1E88E5)
+        // Flat Wangsheng crimson header
         item {
+            val headerMood = when (state.warningState.level) {
+                com.keuanganku.domain.WarningLevel.CRITICAL -> HuTaoMood.PANIC
+                com.keuanganku.domain.WarningLevel.WARNING -> HuTaoMood.ALERT
+                com.keuanganku.domain.WarningLevel.NONE -> HuTaoMood.SMUG
+            }
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(AppColors.PrimaryBlue)
+                    .background(AppColors.Primary)
                     .padding(horizontal = 16.dp, vertical = 20.dp)
             ) {
                 Column {
-                    Text(
-                        text = "Total Saldo Aktif",
-                        fontSize = 13.sp,
-                        color = Color.White.copy(alpha = 0.85f)
-                    )
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        text = FinanceLogic.formatRupiah(state.totalActiveBalance),
-                        style = TabularNumberStyle,
-                        fontSize = 28.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color.White
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column {
+                            Text(
+                                text = "Total Saldo Aktif",
+                                fontSize = 13.sp,
+                                color = Color.White.copy(alpha = 0.85f)
+                            )
+                            Spacer(Modifier.height(4.dp))
+                            Text(
+                                text = FinanceLogic.formatRupiah(state.totalActiveBalance),
+                                style = TabularNumberStyle,
+                                fontSize = 28.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color.White
+                            )
+                        }
+                        HuTaoStatusBadge(
+                            mood = headerMood,
+                            size = 36.dp,
+                            containerColor = AppColors.PlumDark.copy(alpha = 0.35f),
+                            borderColor = AppColors.GoldAccent.copy(alpha = 0.7f)
+                        )
+                    }
                     Spacer(Modifier.height(16.dp))
                     Row(
                         modifier = Modifier
@@ -132,7 +151,7 @@ fun HomeScreen(
                     text = "Kelola",
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Medium,
-                    color = AppColors.PrimaryBlue,
+                    color = AppColors.Primary,
                     modifier = Modifier.clickable(onClick = onOpenWallets)
                 )
             }
@@ -152,7 +171,7 @@ fun HomeScreen(
                                 Icon(
                                     imageVector = accountIcon(item.account.type),
                                     contentDescription = null,
-                                    tint = AppColors.PrimaryBlue,
+                                    tint = AppColors.Primary,
                                     modifier = Modifier.size(16.dp)
                                 )
                                 Spacer(Modifier.width(6.dp))
@@ -191,7 +210,7 @@ fun HomeScreen(
                         Text(
                             text = "Atur di Laporan",
                             fontSize = 12.sp,
-                            color = AppColors.PrimaryBlue,
+                            color = AppColors.Primary,
                             modifier = Modifier.clickable(onClick = onOpenReports)
                         )
                     }
@@ -201,7 +220,7 @@ fun HomeScreen(
                         val barColor = when {
                             ratio >= 0.95f -> AppColors.CriticalRed
                             ratio >= 0.80f -> AppColors.WarningAmber
-                            else -> AppColors.PrimaryBlue
+                            else -> AppColors.Primary
                         }
                         LinearProgressIndicator(
                             progress = { ratio },
@@ -256,19 +275,25 @@ fun HomeScreen(
                     text = "Lihat semua",
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Medium,
-                    color = AppColors.PrimaryBlue,
+                    color = AppColors.Primary,
                     modifier = Modifier.clickable(onClick = onSeeAllHistory)
                 )
             }
             Spacer(Modifier.height(6.dp))
             FlatCard(modifier = Modifier.padding(horizontal = 16.dp)) {
                 if (recentTx.isEmpty()) {
-                    Text(
-                        text = "Belum ada transaksi. Tekan + di bawah untuk mulai mencatat.",
-                        fontSize = 13.sp,
-                        color = AppColors.TextSecondary,
-                        modifier = Modifier.padding(16.dp)
-                    )
+                    Row(
+                        modifier = Modifier.padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        HuTaoStatusBadge(mood = HuTaoMood.MEAL, size = 32.dp)
+                        Spacer(Modifier.width(12.dp))
+                        Text(
+                            text = "Belum ada transaksi. Tekan + di bawah untuk mulai mencatat.",
+                            fontSize = 13.sp,
+                            color = AppColors.TextSecondary
+                        )
+                    }
                 } else {
                     recentTx.forEachIndexed { idx, tx ->
                         TransactionRow(tx = tx, accountMap = accountMap, categoryMap = categoryMap)

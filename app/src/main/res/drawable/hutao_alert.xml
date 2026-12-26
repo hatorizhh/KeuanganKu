@@ -1,0 +1,21 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Placeholder: replace with clean transparent hutao_alert.png -->
+    <path
+        android:fillColor="#D98A1C"
+        android:pathData="M24,4A20,20 0 1,1 23.99,4Z" />
+    <path
+        android:fillColor="#FFF9F5"
+        android:pathData="M24,11L36,33L12,33Z" />
+    <path
+        android:strokeColor="#3A232B"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M24,19L24,26" />
+    <path
+        android:fillColor="#3A232B"
+        android:pathData="M24,29.5a1.6,1.6 0 1,0 0,0.01z" />
+</vector>

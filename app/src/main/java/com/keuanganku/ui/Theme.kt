@@ -13,16 +13,18 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 object AppColors {
-    val PrimaryBlue = Color(0xFF1E88E5)
-    val Background = Color(0xFFFFFFFF)
-    val SurfaceField = Color(0xFFF2F4F7)
-    val Border = Color(0xFFE4E7EC)
-    val TextPrimary = Color(0xFF101828)
-    val TextSecondary = Color(0xFF667085)
+    val Primary = Color(0xFF9E2A2B)      // Wangsheng crimson accent
+    val PlumDark = Color(0xFF3A232B)     // Supporting dark plum
+    val GoldAccent = Color(0xFFC89B3C)   // Soft gold/amber accent
+    val Background = Color(0xFFFFF9F5)   // Warm cream canvas for readability
+    val SurfaceField = Color(0xFFF5ECE6) // Soft warm surface
+    val Border = Color(0xFFE6D8D0)       // Warm hairline border
+    val TextPrimary = Color(0xFF24161A)  // High-contrast dark espresso-plum
+    val TextSecondary = Color(0xFF6B5359)
     val IncomeGreen = Color(0xFF12B76A)
-    val ExpenseRed = Color(0xFFF04438)
-    val WarningAmber = Color(0xFFF79009)
-    val CriticalRed = Color(0xFFD92D20)
+    val ExpenseRed = Color(0xFFD92D20)
+    val WarningAmber = Color(0xFFD98A1C)
+    val CriticalRed = Color(0xFFB42318)
 }
 
 val HairlineBorder = BorderStroke(1.dp, AppColors.Border)
@@ -34,8 +36,12 @@ val TabularNumberStyle = TextStyle(
 )
 
 private val LightColors = lightColorScheme(
-    primary = AppColors.PrimaryBlue,
+    primary = AppColors.Primary,
     onPrimary = Color.White,
+    secondary = AppColors.PlumDark,
+    onSecondary = Color.White,
+    tertiary = AppColors.GoldAccent,
+    onTertiary = AppColors.TextPrimary,
     background = AppColors.Background,
     onBackground = AppColors.TextPrimary,
     surface = AppColors.Background,

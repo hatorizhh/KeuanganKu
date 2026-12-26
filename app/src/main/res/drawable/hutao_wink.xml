@@ -1,0 +1,26 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Placeholder: replace with clean transparent hutao_wink.png -->
+    <path
+        android:fillColor="#9E2A2B"
+        android:pathData="M24,4A20,20 0 1,1 23.99,4Z" />
+    <path
+        android:fillColor="#FFF9F5"
+        android:pathData="M17,22a2.2,2.2 0 1,0 0,0.01z" />
+    <path
+        android:strokeColor="#FFF9F5"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:pathData="M27,22L32,22" />
+    <path
+        android:strokeColor="#FFF9F5"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:pathData="M18,29Q24,34 30,29" />
+    <path
+        android:fillColor="#C89B3C"
+        android:pathData="M34,12L35.5,15.5L39,17L35.5,18.5L34,22L32.5,18.5L29,17L32.5,15.5Z" />
+</vector>

@@ -51,14 +51,14 @@ import com.keuanganku.data.TransactionType
 import com.keuanganku.domain.FinanceLogic
 
 private val ChartPalette = listOf(
-    Color(0xFF1E88E5),
-    Color(0xFF12B76A),
-    Color(0xFFF79009),
-    Color(0xFFF04438),
-    Color(0xFF0BA5EC),
-    Color(0xFF667085),
-    Color(0xFF1570EF),
-    Color(0xFF039855)
+    Color(0xFF9E2A2B), // Wangsheng crimson
+    Color(0xFF3A232B), // Dark plum
+    Color(0xFFC89B3C), // Soft gold
+    Color(0xFF12B76A), // Semantic green
+    Color(0xFFD98A1C), // Warm amber
+    Color(0xFF6B5359), // Muted plum-slate
+    Color(0xFFD92D20), // Coral red
+    Color(0xFF8C5E3C)  // Warm bronze
 )
 
 @Composable
@@ -121,7 +121,7 @@ fun ReportScreen(
                         onClick = { onSelectMonth(mk) },
                         label = { Text(mk, fontSize = 12.sp) },
                         colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = AppColors.PrimaryBlue,
+                            selectedContainerColor = AppColors.Primary,
                             selectedLabelColor = Color.White,
                             containerColor = AppColors.SurfaceField
                         )
@@ -147,7 +147,7 @@ fun ReportScreen(
                                 modifier = Modifier
                                     .weight(1f)
                                     .clip(ChipShape)
-                                    .background(if (selected) AppColors.PrimaryBlue else Color.Transparent)
+                                    .background(if (selected) AppColors.Primary else Color.Transparent)
                                     .clickable { reportType = type }
                                     .padding(vertical = 8.dp),
                                 contentAlignment = Alignment.Center
@@ -253,7 +253,7 @@ fun ReportScreen(
                                     text = if (limit > 0L) "${FinanceLogic.formatRupiah(spent)} / ${FinanceLogic.formatRupiah(limit)}" else "Belum diatur",
                                     style = TabularNumberStyle,
                                     fontSize = 12.sp,
-                                    color = if (limit > 0L) AppColors.TextPrimary else AppColors.PrimaryBlue
+                                    color = if (limit > 0L) AppColors.TextPrimary else AppColors.Primary
                                 )
                             }
                             if (limit > 0L) {
@@ -262,7 +262,7 @@ fun ReportScreen(
                                 val barColor = when {
                                     ratio >= 0.95f -> AppColors.CriticalRed
                                     ratio >= 0.80f -> AppColors.WarningAmber
-                                    else -> AppColors.PrimaryBlue
+                                    else -> AppColors.Primary
                                 }
                                 LinearProgressIndicator(
                                     progress = { ratio },
@@ -287,10 +287,14 @@ fun ReportScreen(
         item {
             FlatCard {
                 Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Ekspor & Backup Lokal", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        HuTaoStatusBadge(mood = HuTaoMood.NOTE, size = 28.dp)
+                        Spacer(Modifier.width(8.dp))
+                        Text("Ekspor & Backup Lokal", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    }
                     Button(
                         onClick = onExportCsv,
-                        colors = ButtonDefaults.buttonColors(containerColor = AppColors.PrimaryBlue),
+                        colors = ButtonDefaults.buttonColors(containerColor = AppColors.Primary),
                         shape = CardShape,
                         modifier = Modifier.fillMaxWidth()
                     ) {

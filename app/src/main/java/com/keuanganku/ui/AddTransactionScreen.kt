@@ -125,7 +125,7 @@ fun AddTransactionScreen(
                     modifier = Modifier
                         .weight(1f)
                         .clip(ChipShape)
-                        .background(if (selected) AppColors.PrimaryBlue else Color.Transparent)
+                        .background(if (selected) AppColors.Primary else Color.Transparent)
                         .clickable { selectedType = type }
                         .padding(vertical = 10.dp),
                     contentAlignment = Alignment.Center
@@ -167,7 +167,7 @@ fun AddTransactionScreen(
                         text = FinanceLogic.formatRupiah(amountVal),
                         style = TabularNumberStyle,
                         fontSize = 13.sp,
-                        color = AppColors.PrimaryBlue,
+                        color = AppColors.Primary,
                         fontWeight = FontWeight.Medium
                     )
                 }
@@ -190,7 +190,7 @@ fun AddTransactionScreen(
                         onClick = { fromAccountId = acc.id },
                         label = { Text(acc.name, fontSize = 12.sp) },
                         colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = AppColors.PrimaryBlue,
+                            selectedContainerColor = AppColors.Primary,
                             selectedLabelColor = Color.White,
                             containerColor = AppColors.SurfaceField
                         )
@@ -217,7 +217,7 @@ fun AddTransactionScreen(
                         onClick = { toAccountId = acc.id },
                         label = { Text(acc.name, fontSize = 12.sp) },
                         colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = AppColors.PrimaryBlue,
+                            selectedContainerColor = AppColors.Primary,
                             selectedLabelColor = Color.White,
                             containerColor = AppColors.SurfaceField
                         )
@@ -241,7 +241,7 @@ fun AddTransactionScreen(
                         onClick = { selectedCategoryId = cat.id },
                         label = { Text(cat.name, fontSize = 12.sp) },
                         colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = AppColors.PrimaryBlue,
+                            selectedContainerColor = AppColors.Primary,
                             selectedLabelColor = Color.White,
                             containerColor = AppColors.SurfaceField
                         )
@@ -260,6 +260,12 @@ fun AddTransactionScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
+                        HuTaoStatusBadge(
+                            mood = if (autoSavingsEnabled) HuTaoMood.WINK else HuTaoMood.HEART,
+                            size = 28.dp,
+                            contentDescription = if (autoSavingsEnabled) "Potong tabungan aktif" else "Opt-out tabungan dikonfirmasi"
+                        )
+                        Spacer(Modifier.width(10.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text("Potong ke Tabungan ($savingsPct%)", fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                             val cut = if (autoSavingsEnabled) FinanceLogic.computeSavingsAmount(amountVal, savingsPct) else 0L
@@ -279,8 +285,8 @@ fun AddTransactionScreen(
                             onValueChange = { savingsPct = it.toInt() },
                             valueRange = 0f..50f,
                             colors = SliderDefaults.colors(
-                                thumbColor = AppColors.PrimaryBlue,
-                                activeTrackColor = AppColors.PrimaryBlue
+                                thumbColor = AppColors.Primary,
+                                activeTrackColor = AppColors.Primary
                             )
                         )
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -363,7 +369,7 @@ fun AddTransactionScreen(
                 Toast.makeText(context, "Transaksi tersimpan", Toast.LENGTH_SHORT).show()
                 onSaved()
             },
-            colors = ButtonDefaults.buttonColors(containerColor = AppColors.PrimaryBlue),
+            colors = ButtonDefaults.buttonColors(containerColor = AppColors.Primary),
             shape = CardShape,
             modifier = Modifier
                 .fillMaxWidth()

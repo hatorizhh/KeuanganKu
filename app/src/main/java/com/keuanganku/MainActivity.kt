@@ -113,11 +113,11 @@ fun KeuanganKuApp(vm: MainViewModel = viewModel()) {
                     tonalElevation = 0.dp
                 ) {
                     val itemColors = NavigationBarItemDefaults.colors(
-                        selectedIconColor = AppColors.PrimaryBlue,
-                        selectedTextColor = AppColors.PrimaryBlue,
+                        selectedIconColor = AppColors.Primary,
+                        selectedTextColor = AppColors.Primary,
                         unselectedIconColor = AppColors.TextSecondary,
                         unselectedTextColor = AppColors.TextSecondary,
-                        indicatorColor = AppColors.PrimaryBlue.copy(alpha = 0.10f)
+                        indicatorColor = AppColors.Primary.copy(alpha = 0.10f)
                     )
                     NavigationBarItem(
                         selected = currentTab == 0,
@@ -141,7 +141,7 @@ fun KeuanganKuApp(vm: MainViewModel = viewModel()) {
                                 modifier = Modifier
                                     .size(36.dp)
                                     .clip(CircleShape)
-                                    .background(AppColors.PrimaryBlue),
+                                    .background(AppColors.Primary),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(Icons.Outlined.Add, contentDescription = "Catat", tint = Color.White)

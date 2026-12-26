@@ -1,0 +1,21 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Placeholder: replace with clean transparent hutao_note.png -->
+    <path
+        android:fillColor="#3A232B"
+        android:pathData="M24,4A20,20 0 1,1 23.99,4Z" />
+    <path
+        android:fillColor="#FFF9F5"
+        android:pathData="M16,13h16v22h-16z" />
+    <path
+        android:strokeColor="#9E2A2B"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M19,19h10M19,24h10M19,29h7" />
+    <path
+        android:fillColor="#C89B3C"
+        android:pathData="M20,11h8v4h-8z" />
+</vector>

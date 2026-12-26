@@ -110,7 +110,7 @@ fun WalletsSettingsScreen(
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
-                                Icon(accountIcon(item.account.type), contentDescription = null, tint = AppColors.PrimaryBlue)
+                                Icon(accountIcon(item.account.type), contentDescription = null, tint = AppColors.Primary)
                                 Spacer(Modifier.width(10.dp))
                                 Column {
                                     Text(item.account.name, fontSize = 14.sp, fontWeight = FontWeight.Medium)
@@ -196,7 +196,7 @@ fun WalletsSettingsScreen(
                             onUpdateSettings(state.settings.nextIncomeDate, sav, warn)
                             Toast.makeText(context, "Pengaturan disimpan", Toast.LENGTH_SHORT).show()
                         },
-                        colors = ButtonDefaults.buttonColors(containerColor = AppColors.PrimaryBlue),
+                        colors = ButtonDefaults.buttonColors(containerColor = AppColors.Primary),
                         shape = CardShape,
                         modifier = Modifier.fillMaxWidth()
                     ) {
@@ -274,7 +274,7 @@ fun WalletsSettingsScreen(
                                 onClick = { selectedType = t },
                                 label = { Text(t.label, fontSize = 12.sp) },
                                 colors = FilterChipDefaults.filterChipColors(
-                                    selectedContainerColor = AppColors.PrimaryBlue,
+                                    selectedContainerColor = AppColors.Primary,
                                     selectedLabelColor = Color.White
                                 )
                             )
@@ -310,7 +310,7 @@ fun WalletsSettingsScreen(
                                 onClick = { selectedType = t },
                                 label = { Text(t.label, fontSize = 12.sp) },
                                 colors = FilterChipDefaults.filterChipColors(
-                                    selectedContainerColor = AppColors.PrimaryBlue,
+                                    selectedContainerColor = AppColors.Primary,
                                     selectedLabelColor = Color.White
                                 )
                             )

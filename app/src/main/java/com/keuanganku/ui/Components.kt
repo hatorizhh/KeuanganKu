@@ -1,6 +1,8 @@
 package com.keuanganku.ui
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -26,7 +28,6 @@ import androidx.compose.material.icons.outlined.Payments
 import androidx.compose.material.icons.outlined.Savings
 import androidx.compose.material.icons.outlined.ShoppingBag
 import androidx.compose.material.icons.outlined.SwapHoriz
-import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
@@ -37,10 +38,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.keuanganku.R
 import com.keuanganku.data.Account
 import com.keuanganku.data.AccountType
 import com.keuanganku.data.Category
@@ -89,6 +94,64 @@ fun categoryIcon(name: String, txType: TransactionType): ImageVector {
     }
 }
 
+enum class HuTaoMood(@DrawableRes val resId: Int, val defaultDescription: String) {
+    SMUG(R.drawable.hutao_smug, "Status keuangan aman"),
+    WINK(R.drawable.hutao_wink, "Tabungan otomatis aktif"),
+    MEAL(R.drawable.hutao_meal, "Belum ada transaksi"),
+    NOTE(R.drawable.hutao_note, "Catatan laporan dan backup"),
+    ALERT(R.drawable.hutao_alert, "Peringatan dini anggaran"),
+    HEART(R.drawable.hutao_heart, "Target tabungan atau opt-out dikonfirmasi"),
+    PANIC(R.drawable.hutao_panic, "Peringatan kritis anggaran")
+}
+
+@Composable
+fun HuTaoStatusBadge(
+    mood: HuTaoMood,
+    modifier: Modifier = Modifier,
+    size: Dp = 32.dp,
+    label: String? = null,
+    containerColor: Color = AppColors.SurfaceField,
+    borderColor: Color = AppColors.Border,
+    contentDescription: String = mood.defaultDescription
+) {
+    // Fallback to SMUG if an invalid resource id is ever passed.
+    val safeRes = if (mood.resId != 0) mood.resId else R.drawable.hutao_smug
+    Surface(
+        modifier = modifier,
+        shape = if (label != null) ChipShape else CircleShape,
+        color = containerColor,
+        border = BorderStroke(1.dp, borderColor),
+        tonalElevation = 0.dp,
+        shadowElevation = 0.dp
+    ) {
+        Row(
+            modifier = Modifier.padding(
+                horizontal = if (label != null) 8.dp else 2.dp,
+                vertical = 2.dp
+            ),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Image(
+                painter = painterResource(id = safeRes),
+                contentDescription = contentDescription,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier
+                    .size(size)
+                    .clip(CircleShape)
+            )
+            if (label != null) {
+                Spacer(Modifier.width(6.dp))
+                Text(
+                    text = label,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = AppColors.TextPrimary
+                )
+            }
+        }
+    }
+}
+
 @Composable
 fun EarlyWarningBanner(warning: WarningState, modifier: Modifier = Modifier) {
     if (warning.level == WarningLevel.NONE) return
@@ -104,13 +167,13 @@ fun EarlyWarningBanner(warning: WarningState, modifier: Modifier = Modifier) {
     ) {
         Row(
             modifier = Modifier.padding(12.dp),
-            verticalAlignment = Alignment.Top
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(
-                imageVector = Icons.Outlined.WarningAmber,
-                contentDescription = null,
-                tint = accent,
-                modifier = Modifier.size(20.dp)
+            HuTaoStatusBadge(
+                mood = if (isCritical) HuTaoMood.PANIC else HuTaoMood.ALERT,
+                size = 32.dp,
+                containerColor = bg,
+                borderColor = accent.copy(alpha = 0.35f)
             )
             Spacer(Modifier.width(10.dp))
             Column {
@@ -190,7 +253,7 @@ fun TransactionRow(
                 Icon(
                     imageVector = categoryIcon(categoryName, tx.type),
                     contentDescription = null,
-                    tint = AppColors.PrimaryBlue,
+                    tint = AppColors.Primary,
                     modifier = Modifier.size(18.dp)
                 )
             }
